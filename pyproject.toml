@@ -1,0 +1,33 @@
+[project]
+name = "supernam"
+version = "0.1.0"
+description = "NAM A2 trainer with enhancement"
+readme = "README.md"
+authors = [
+    { name = "Minjoon Hong", email = "mjhong0708@naver.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "librosa>=1.0.1",
+    "lightning<=2.6.1", # Temporary for NAM compat
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "scipy>=1.18.1",
+    "tensorboard>=2.22.0",
+    "torch>=2.12.0",
+]
+
+[project.scripts]
+supernam = "supernam:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "neural-amp-modeler>=0.13.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
