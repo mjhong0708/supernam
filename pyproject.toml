@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Minjoon Hong", email = "mjhong0708@naver.com" }
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "librosa>=1.0.1",
     "lightning<=2.6.1", # Temporary for NAM compat
@@ -26,9 +26,12 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "ipykernel>=7.4.0",
     "mlx>=0.33.0",
     "neural-amp-modeler>=0.13.0",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
     "ty>=1.5.0",
 ]
+
+[tool.uv.build-backend]
