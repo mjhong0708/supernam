@@ -36,7 +36,8 @@ class NAM(nn.Module, HyperparametersMixin):
         self.head = nn.Conv1d(in_channels=n_channels, out_channels=1, kernel_size=head_kernel_size)
 
         self.register_buffer("output_scale", torch.tensor(output_scale))
-        self.receptive_field = sum((m.receptive_field - 1) for m in self.conv_blocks) + 1  # ty: ignore[unsupported-operator]
+        self.receptive_field_before_head = sum((m.receptive_field - 1) for m in self.conv_blocks) + 1  # ty:ignore[unsupported-operator]
+        self.receptive_field = self.receptive_field_before_head + head_kernel_size - 1
 
     @classmethod
     def create_a2(cls, model: Literal["lite", "full"] = "full") -> Self:
@@ -76,8 +77,14 @@ class NAM(nn.Module, HyperparametersMixin):
             )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # Check input length
+        if x.dim() != 3 or x.size(1) != 1:
+            raise ValueError(f"Input tensor must have shape (batch_size, 1, length), got {x.shape}.")
+        if x.size(2) < self.receptive_field:
+            raise ValueError(f"Input length must be at least {self.receptive_field}, got {x.size(2)}.")
+
         h = self.input_rechannel(x)
-        n_out_before_head = x.shape[2] - self.receptive_field + 1
+        n_out_before_head = x.shape[2] - self.receptive_field_before_head + 1
 
         head_input = torch.zeros(h.shape[0], self.n_channels, n_out_before_head, device=h.device)
         for block in self.conv_blocks:
