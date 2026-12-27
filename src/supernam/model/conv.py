@@ -23,7 +23,8 @@ class ResidualConvBlock(nn.Module):
 
         # Convolution C->C
         h_conv = self.conv(h)
-        h_acc = self.activation(x + h_conv)
+        h_acc = self.activation(x + h_conv)  # Accumulated activation for head
 
-        h_out = h[:, :, -crop:] + self.residual_mixer(h_acc)
-        return h_out, h_acc[:, :, -n_out:]
+        # Residual connection for next layer
+        h = h[:, :, -crop:] + self.residual_mixer(h_acc)
+        return h, h_acc[:, :, -n_out:]  # Return only the last n_out samples for the head

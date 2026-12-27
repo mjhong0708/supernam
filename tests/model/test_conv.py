@@ -1,41 +1,11 @@
-import json
-from pathlib import Path
-from typing import Any
-
 import pytest
 import torch
 from nam.models.wavenet._layer_array import _get_conv_class_set, _Layer
-from nam.train.lightning_module import LightningModule as _NAMLightningModule
 from torch import nn
 
 from supernam.model.conv import ResidualConvBlock
 
-A2_LAYER_CONFIGS = [
-    (6, 1),
-    (6, 3),
-    (6, 7),
-    (6, 17),
-    (6, 41),
-    (6, 101),
-    (6, 239),
-    (15, 1),
-    (15, 13),
-]
-
-
-def load_model(config: dict[str, Any]):
-    """Load a NAM model from a configuration dictionary."""
-    lightning_module = _NAMLightningModule.init_from_config(config)
-    return lightning_module
-
-
-@pytest.fixture
-def nam_a2_ref():
-    """Load the reference NAM model with the A2 full configuration."""
-    config_path = Path(__file__).parent / "configs" / "config_a2_full.json"
-    with open(config_path, "r") as f:
-        config_model = json.load(f)
-    return load_model(config_model)
+A2_LAYER_CONFIGS = [(6, 1), (6, 3), (6, 7), (6, 17), (6, 41), (6, 101), (6, 239), (15, 1), (15, 13)]
 
 
 def sync_weights(layer_ref: _Layer, layer: ResidualConvBlock):
@@ -95,12 +65,6 @@ def layer_inputs(request, n_channels, kernel_size, dilation):
 @pytest.mark.parametrize("n_channels", [3, 8])
 @pytest.mark.parametrize("kernel_size, dilation", A2_LAYER_CONFIGS)
 class TestResidualConvBlock:
-    @pytest.fixture(autouse=True)
-    def seed_cpu_rng(self):
-        with torch.random.fork_rng(devices=[]):
-            torch.random.default_generator.manual_seed(42)
-            yield
-
     def test_parameter_count(self, layers):
         layer_ref, layer = layers
         assert sum(p.numel() for p in layer.parameters()) == sum(p.numel() for p in layer_ref.parameters())
