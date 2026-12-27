@@ -19,7 +19,7 @@ class ResidualConvBlock(nn.Module):
 
         # Input mixin
         x = x[:, :, -crop:]  # Crop x to match the length of h_conv
-        x = self.input_mixer(x)
+        x = x * self.input_mixer.weight.view(1, -1, 1)  # equivalant to `x = self.input_mixer(x)`
 
         # Convolution C->C
         h_conv = self.conv(h)
@@ -28,3 +28,4 @@ class ResidualConvBlock(nn.Module):
         # Residual connection for next layer
         h = h[:, :, -crop:] + self.residual_mixer(h_acc)
         return h, h_acc[:, :, -n_out:]  # Return only the last n_out samples for the head
+    
