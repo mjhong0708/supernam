@@ -69,7 +69,7 @@ profile_default/
 ipython_config.py
 
 # uv
-# uv.lock
+uv.lock
 .python-version
 
 # PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
@@ -118,3 +118,4 @@ tempCodeRunnerFile.py
 .pypirc
 
 
+workspace/
