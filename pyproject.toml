@@ -26,6 +26,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "mlx>=0.33.0",
     "neural-amp-modeler>=0.13.0",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
