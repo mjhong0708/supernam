@@ -8,11 +8,13 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "jaxtyping>=0.3.11",
     "librosa>=1.0.1",
     "lightning<=2.6.1", # Temporary for NAM compat
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",
     "scipy>=1.18.1",
+    "soundfile>=0.14.0",
     "tensorboard>=2.22.0",
     "torch>=2.12.0",
 ]
